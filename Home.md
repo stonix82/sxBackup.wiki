@@ -7,8 +7,8 @@ Inside the base directory you can find 3 Bash scripts:
 
 ### sx.do-backup
 * Starts the slave scripts in the <code>Job</code>-Directory
-* Writes <code>OK</code> or <code>FAIL</code> into Status-Files locate in <code>/backup/status/</code>
-* Reports (logging) to the Log Server
+* Writes <code>OK</code> or <code>FAIL</code> into Status-Files locate in <code>/backup/status/</code> (configurable)
+* Reports (logging) to a Log Server
 
 ### sx.do-delete
 * Checks during the weekly backup run, if enough free space is available at the destination.
