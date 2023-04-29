@@ -3,8 +3,22 @@ Inside the base directory you can find 3 Bash scripts:
 
 | <code>sx.do-backup</code> | <code>sx.do-delete</code> | <code>sx.do-shutdown</code> |
 | --------------------------|---------------------------|-----------------------------|
-| Master-Script | Delete-Script | Shutdown-Script
-| * Startet die Slave-Programme<br/>* Schreibt <code>OK</code> oder <code>FAIL</code> in die lokalen Status-Dateien in <code>/backup/status/</code><br/>* Berichtet (loggt) an einen Log-Server | * Überprüft, beim wöchentlichen Voll-Backup, ob genügend Speicherplatz auf dem Ziel vorhanden ist.<br/>* Löscht das ältesten Snapshot und überprüft erneut die Speicherplatzverfühbarkeit.<br/>* Wiederholt den Vorgang bis zu 5 Mal und gibt bei Überschreitung einen Fehler aus. |* Wertet die lokalen Status-Dateien der Slave-Scripte aus<br/>* |Sind alle Backups erfolgreich durchgelaufen, fährt das Script den Server wieder runter.<br/>* Unmittelbar vor dem Herunterfahren setzt er die Status-Dateien auf <code>WAITING</code> und den Gesamtstatus auf <code>finished</code><br/>|
+| Master-Script             | Delete-Script             | Shutdown-Script             |
+
+### sx.do-backup
+* Starts the slave scripts in the <code>Job</code>-Directory
+* Writes <code>OK</code> or <code>FAIL</code> into Status-Files locate in <code>/backup/status/</code>
+* Reports (logging) to the Log Server
+
+### sx.do-delete
+* Checks during the weekly backup run, if enough free space is available at the destination.
+* If it's necessary, it deletes the oldest snapshots,and checks once again, if free space is available.
+* Repeats that procedure 5 times at maximum and reports an error message if repeats breaks the maximum.
+
+### sx.do-shutdown
+* Reads the local status files of the slave scripts.
+* If all backups runs are completed successfully, this script shutdown the server (if no user is logged in).
+* Direct before shutdown the server, all status files content will set to <code>WAITING</code> and the overall status file will set to <code>finished</code>.
 
 ## Directory <i><b>Config</b></i> (Variables)
 
