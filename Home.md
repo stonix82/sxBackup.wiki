@@ -107,7 +107,7 @@ The _Static Directives_ are parts of the `sx.settings`, which you can but not sh
 > This is the necessary option for `rsync`, so he can connect via `ssh` to a remote server to execute his backup job. <br/>
 > Default: `-e $SSH_CMD`
 
-**CMD_Sync*
+**CMD_Sync**
 > These are the standard parameter for `rsync`. More information? See: `rsync --help`.<br/> 
 > Default: `/usr/bin/rsync --mkpath --exclude="lost+found" -Pav`
 
