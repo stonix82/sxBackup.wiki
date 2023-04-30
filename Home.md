@@ -33,66 +33,111 @@ and 4 directories:
 
 ## Directory `Config` (Variables)
 
-### `sx.settings`
-**Domain**:
+### `sx.settings` (dynamic directives)
+The _Dynamic Directives_ are parts of the `sx.settings`, which you can and maybe should change/adapt on your own requirement.
+
+**Domain**
 > You can download and install the backup scripts an different servers with the same backup destination folder (i. e. by shared NSF mounts). With the `Domain` directive, you backup jobs will sync into a sub folder named this domain.
 
-**LogServer**:
+**LogServer**
 > It's recommended to have a log server, where you can log to. If you don't want log to a remote server, you can edit and change the `Netlog` directive with a log command for local logging (or redirect the output to `/dev/null`, or set the `Netlog` directive to ``, Note: it's not tested).
 
-**MonServer**:
+**MonServer**
 > If you want to check you backup runs, you can write you status to a remote server, where a monitoring instance has access to. On every backup run, the result (`OK` or `FAIL`) of each backup job will be written into its status file (locate with the `StatusPath_Incr` and `StatusPath_Full` directive). Also the full backup run writes his status in its own status file. In case of icinga or nagios, you check command could be:<br/>
 > `/usr/lib/nagios/plugins/check_files -D /path/to/StatusFiles -F "*" -a 100800,108000 -s 2,2` with a warning state with more as 100800 seconds, critical more as 108000 seconds and a allowed size of 2 Bytes (it means `OK`).
 
-**BUser**:
+**BUser**
 > This is the _Backup User_ for all remote (Rsync) _Backup Jobs_, where using the SSH key. If you want to use a different user as root, you have to change this directive and install the public key on the remote server into the specified user.
 
-**DIR_Base**:
+**DIR_Base**
 > The _Base Directory_ depends on where you install this program, you have to adapt this directive to the path name, where the Master-Script is located.
 
-**DIR_Backup**:
+**DIR_Backup**
 > That's the _Base Directory_, where the _Incremental Backup_ (`latest`) and _Full Backup_ (`snapshots`) you want to take place. This variable is not used by any script. It's only the base prefix for the next three DIR-directives `DIR_Stat`, `DIR_Incr` and `DIR_Full`.
 
-**DIR_Stat**:
+**DIR_Stat**
 > The _Status Directory_ has the _Status Files_ of every single corresponding _Backup Job_, included the _Full Backup_. This files are important for the _Backup Jobs_ itself and the _Shutdown Script_. With this files, the _Master Script_ knows, that he is already `running` (so the Cronjob can't start the script again) and the _Shutdown Script_ knows, that the _Master Script_ has `completed` (so he can shutdown the backup server and set the status to `finished`).
 
-**DIR_Incr**:
+**DIR_Incr**
 > The _Incremental Directory_ tells the `Templates` (`sx.do-special-backup`, `sx.do-remote-backup` and `sx.do-local-backup`), where the _Incremental Backup_ has to take place.
 
-**DIR_Full**:
+**DIR_Full**
 > The _Full Backup Directory_ tells the `Template` (only `sx.do-full-backup`), where the _Full Backup_ has to take place.
 
-**Netlog**:
+**Netlog**
 > The _Logging Command_ sends every step of every _Backup Jobs_ to a _Log Server_, or if need to a local _Logfile_.<br/>
 > Default: `/bin/logger -n $LogServer -P 514 -d --rfc3164`
 
-**SSH_Key_Name**:
-> First step before execute the _Master Script_, some configurations on the remote server where you want to backup is necessary. Make a _SSH Key Pair_ without passwort (`ssh-keygen`) and install (copy) the public key (ends with .pub) into the `authorized_keys` file locate in `~/.ssh` on the remote server. Keep care about the private key file (same name, but without the `.pub` extension). It is extremely important and should not be placed anywhere else (except perhaps in Password Manager Tools). For those who are a bit inexperienced with SSH keys: The private key file is like a password. If you have this file, you can log in to the corresponding server without a password. Store it on the backup server, so the _Master Script_ (and you as user root) have access to the file.<br/>
-> Default: `rsa_key`
+**SSH_Key_Name**
+> First step before execute the _Master Script_, some configurations on the remote server where you want to backup is necessary. Make a _SSH Key Pair_ without passwort (with `ssh-keygen`) and install (copy) the public key (ends with .pub) into the `authorized_keys` file locate in `~/.ssh` on the remote server. Keep care about the private key file (same name, but without the `.pub` extension). It is extremely important and should not be placed anywhere else (except perhaps in Password Manager Tools). For those who are a bit inexperienced with SSH keys: THIS private key file is like a password. If you have this file, you can log in to the corresponding server without a password. Store it on the backup server, so the _Master Script_ (and you as user root) have access to the file.<br/>
+> Default: `id_rsa`
 
-**SSH_Key_Path**:
+**SSH_Key_Path**
 > The path to the private key file.<br/>
 > Default: `/root/.ssh`
 
-**SSH_Key**:
+**SSH_Key**
 > The fully file name of the private key file.<br/>
 > Default: `$SSH_Key_Path/$SSH_Key_Name`
 
-**SSH_CMD**:
+**SSH_CMD**
 > The SSH command to login with the private key file.<br/>
 > Default: `/bin/ssh -i $SSH_Key`
 
-**StatusPath_Incr**:
+**StatusPath_Incr**
 > With the _Monitoring Status Path_ of every corresponding _Incremental Backup Job_, a monitoring server (i. e. nagios, icinga, etc.) can check the files. Every file should have the content `OK` and not more be older as the timespan between the Cronjob runs.<br/>
 > Default: `/path/to/job/status`
 
-**StatusPath_Full**:
+**StatusPath_Full**
 > Same as above see the `StatusPath_Incr` directive, but the timespan between the _Full Backup Job_ runs it's a different value. He runs every week on Monday, so the monitoring check command is not the same as the other Backup Jobs.<br/>
 > Default: `/path/to/fullbackup/status`
 
-**CMD_Stat**:
+**CMD_Stat**
 > That's the command to write the status value `OK` or `FAIL` into the corresponding status file.<br/>
 > Default: `$SSH_CMD -l $BUser $MonServer"`
+
+### `sx.settings` (Static Directives)
+The _Static Directives_ are parts of the `sx.settings`, which you can but not should change/adapt on your own requirement.
+
+**Host**
+> The hostname of the backup server.<br/>
+> Default: `hostname`
+
+**SSH_Key_Opt**
+> This is the necessary option for `rsync`, so he can connect via `ssh` to a remote server to execute his backup job. <br/>
+> Default: `-e $SSH_CMD`
+
+**CMD_Sync*
+> These are the standard parameter for `rsync`. More information? See: `rsync --help`.<br/> 
+> Default: `/usr/bin/rsync --mkpath --exclude="lost+found" -Pav`
+
+**buffer**
+> Usually, the destination of a _Full Backup_ is almost full. It's not, it's a matter of time. So, this situation should be a de facto standard. If you void to delete a snapshot every week, month, year or what ever, a _Delete Job_ can do that for you. A little bit of buffer space at the destination should be there, to make sure, to have free space at the destination, while the amount of data rise up at the source and the sync is running.<br/>
+> Default: `10485760` (=10G)
+
+**DIR_Temp**
+> The _Template Directory_, where the Templates are located. These are used by the _Backup Jobs_ located in the _Jobs Directory_.<br/>
+> Default: `$DIR_Base/Templates`
+
+**DIR_Jobs**
+> The _Jobs Directory_, the the Jobs are located. This is used by the _Master_Script_ located in de _Base Directory_.<br/>
+> Default: `$DIR_Base/Jobs`
+
+**CMD_R**
+> Template for _Remote Backups_.<br/>
+> Default: `$DIR_Temp/sx.do-remote-backup`
+
+**CMD_L**
+> Template for _Local Backups_.<br/>
+> Default: `$DIR_Temp/sx.do-local-backup`
+
+**CMD_S**
+> Template for _Special Backups_. Nearly the same as _Remote Backups_, but it's using the `Exclude` directory.<br/>
+> Default: `$DIR_Temp/sx.do-special-backup`
+
+**CMD_F**
+> Template for _Full Backup.<br/>
+> Default: `$DIR_Temp/sx.do-full-backup`
 
 
 ## Directory `Exclude` (Exeptions)
