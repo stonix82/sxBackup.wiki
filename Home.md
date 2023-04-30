@@ -19,8 +19,7 @@ and 4 directories:
 
 ## sx.do-delete
 * This is what don't have to execute. This is executed by the _Master Script_.
-* Checks during the weekly backup run, if enough free space is available at the destination.
-* It's checks the destination, if free space is available. It's not available, it deletes the oldest _Snapshot_ inside the `snapshots`-directoriy, and checks once again.
+* It's checks the destination, if free space is available. It's not available, it will delete the oldest _Snapshot_ inside the `snapshots`-directory, and checks once again.
 * Repeats that procedure 5 times at maximum and reports an error message, if repeats breaks the maximum.
 
 
