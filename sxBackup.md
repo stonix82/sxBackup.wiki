@@ -180,7 +180,18 @@ The _Special Backup_ is nearly the same as the _Remote Backup_ Template, but wit
 ... will ignore all directories named `modules` and `stylesheets`.
 
 ## Directory `Jobs` (Backup Jobs)
-This directory contains all _Backup Jobs_. The name syntax is important for the _Master Script_, to find the Job. It's the _Prefex Jobname_ defined in `Script_PF` (Default: `sx.do-backup_` configured in `Config/sx.settings`), _Server Name_, _Underscore_ and _Job Name_. For example the backup job of a monitoring server named `monitor_icinga` is using the Template `sx.do-special-backup`:
+This directory contains all _Backup Jobs_. The name syntax is important for the _Master Script_, to find the Job. It's the
+* _Script Prefix_ defined in `Script_PF` (Default: `sx.do-backup_` configured in `Config/sx.settings`)
+* _Server Name_
+* _Underscore_ and
+* _Job Name_.
+For example:
+* Jobname: `icinga`
+* Server: `monitor`
+This caused:
+* a _Slave Script File_ with name: `sx.do-backup_monitor_icinga` locate in the `Jobs`-directory
+* a _Exclude File_ with name: `monitor_icinga` locate in the `Exclude`-directory if using the Template `sx.do-special-backup`
+Example for _Slave Script File_ `sx.do-backup_monitor_icinga`:
 ```
 #!/bin/bash
 
