@@ -120,7 +120,7 @@ The _Static Directives_ are parts of the `sx.settings`, which you can but not sh
 > Default: `$DIR_Base/Templates`
 
 **DIR_Jobs**
-> The _Jobs Directory_, the the Jobs are located. This is used by the _Master_Script_ located in de _Base Directory_.<br/>
+> The _Jobs Directory_, where the Jobs are located. This is used by the _Master_Script_ located in de _Base Directory_. The _Backup Jobs_ are using _Templates_ located in the _Template Directory_.<br/>
 > Default: `$DIR_Base/Jobs`
 
 **CMD_R**
