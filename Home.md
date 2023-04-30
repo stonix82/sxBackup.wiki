@@ -61,6 +61,22 @@ and 4 directories:
 **DIR_Full**:
 > The _Full Backup Directory_ tells the `Template` (only `sx.do-full-backup`), where the _Full Backup_ has to take place.
 
+**Netlog**:
+> 
+
+**SSH_Key_Name**:
+> Default: `rsa_key`
+
+**SSH_Key_Path**:
+> Default: `/root/.ssh`
+
+**SSH_Key**:
+> Default: `$SSH_Key_Path/$SSH_Key_Name`
+
+**SSH_CMD**:
+> Default: `/bin/ssh -i $SSH_Key`
+
+
 ## Directory `Exclude` (Exeptions)
 
 ## Directory `Jobs` (Backup Jobs)
