@@ -7,9 +7,9 @@ Inside the base directory you can find 3 Bash scripts:
 
 and 4 directories:
 
-| `Config`                                | `Exclude`                 | `Jobs`           | `Templates`             |
-| --------------------------------------- | ------------------------- | ---------------- | ----------------------- |
-| Standard vars, directories and commands | Used by _Special Backups_ | _Slave Scripts_  | Used by _Slave Scripts_ |
+| `Config`                                | `Exclude`                          | `Jobs`           | `Templates`             |
+| --------------------------------------- | ---------------------------------- | ---------------- | ----------------------- |
+| Standard vars, directories and commands | Used by Template _Special Backups_ | _Slave Scripts_  | Used by _Slave Scripts_ |
 
 ## sx.do-backup
 * This is what have to execute (i. e. by Cronjob)
@@ -139,9 +139,66 @@ The _Static Directives_ are parts of the `sx.settings`, which you can but not sh
 > Template for _Full Backup.<br/>
 > Default: `$DIR_Temp/sx.do-full-backup`
 
+**Script_PF**
+> The _Script Prefix_ is used by the _Master Script_ to locate and execute the _Slave Scripts_.
+> Default: `sx.do-backup_`
 
-## Directory `Exclude` (Exeptions)
+### `sx.ips`
+List of host names and its IP addresses (i. e.):<br/>
+```
+#!/bin/bash
+declare -A IP
+IP[monitor]='192.168.1.100'
+IP[nfs]='192.168.2.100'
+```
+
+
+### `sx.jobs`
+List of _Job Names_ and its server (i. e.):<br/>
+```
+#!/bin/bash
+
+KEY=(
+'monitor_icinga'
+'nfs_config'
+'fullbackup'
+)
+
+declare -A Descr
+
+Descr[monitor_icinga]='@monitor - Backup of icinga config'
+Descr[nfs_config]='@nfs - Backup of NFS config'
+Descr[fullbackup]='Full backup'
+```
+
+## Directory `Exclude` (Exceptions)
+The _Special Backup_ is nearly the same as the _Remote Backup_ Template, but with one addition: With the Template `sx.do-special-backup` you can list files and directories, which would ignore by `rsync`. Only thing you have to do is to make a file in den `Exclude`-Directory with filename _Server Name_, _Underscore_, _Job Name_ (`servernameX_jobnameY`). So, the exception will applied to the remote server with name `servernameX` and it's job with the name `jobnameY`. For example the exclude file `monitor_icinga` located in `Exclude`-Directory with content:<br/>
+```
+*/modules/*
+*/stylesheets/*
+```
+... will ignore all directories named `modules` and `stylesheets`.
 
 ## Directory `Jobs` (Backup Jobs)
+This directory contains all _Backup Jobs_. The name syntax is important for the _Master Script_, to find the Job. It's the _Server Name_, _Underscore_ and _Job Name_. For example the backup job of a monitoring server named `monitor_icinga` is using the Template `sx.do-special-backup`:
+```
+#!/bin/bash
+
+. /root/Scripts/Backup/Config/sx.settings
+
+H="monitor"
+N="icinga"
+
+S="/etc/icinga"
+D="/etc/"
+
+$CMD_S $H $N $S $D
+```
 
 ## Directory `Templates` (aka Wrapper)
+Per default, there are 4 Templates with different options:
+
+| `sx.do-special-backup`     | `sx.do-remote-backup`     | `sx.do-local-backup`      | `sx.do-full-backup`       |
+| -------------------------- | ------------------------- | ------------------------- | ------------------------- |
+| Remote Backup with Exclude | Remote Backups            | Local Backups             | Full Backup               |
+| Execute variable: `CMD_S`  | Execute variable: `CMD_R` | Execute variable: `CMD_L` | Execute variable: `CMD_F` |
