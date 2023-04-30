@@ -7,9 +7,9 @@ Inside the base directory you can find 3 Bash scripts:
 
 and 4 directories:
 
-| `Config`                                     | `Exclude`                          | `Jobs`           | `Templates`             |
-| -------------------------------------------- | ---------------------------------- | ---------------- | ----------------------- |
-| Standard variables, directories and commands | Used by Template _Special Backups_ | _Slave Scripts_  | Used by _Slave Scripts_ |
+| `Config`                                     | `Exclude`                                   | `Jobs`           | `Templates`             |
+| -------------------------------------------- | ------------------------------------------- | ---------------- | ----------------------- |
+| Standard variables, directories and commands | Only used by the Template _Special Backups_ | _Slave Scripts_  | Used by _Slave Scripts_ |
 
 ## sx.do-backup
 * This is what have to execute (i. e. by Cronjob)
