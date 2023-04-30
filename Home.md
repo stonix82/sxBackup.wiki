@@ -28,3 +28,4 @@ and 4 directories:
 * Reads the local status files of the _Slave Scripts_.
 * If all _Backup Jobs_ are completed successfully, this script shutdown the server (if no user is logged in).
 * Direct before shutdown the server, the content of all _Status Files_ will set to `WAITING` and the _Overall Status File_ will set to `finished`.
+* If you install and test the _Master Script_ and all runs successfully, you should shutdown the server by executing this script with `sx.do-shutdown force`, so the status files will prepared for the next (automatic) run. 
