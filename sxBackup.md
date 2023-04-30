@@ -194,6 +194,7 @@ For example:
 This caused:
 * a _Slave Script File_ with name: `sx.do-backup_monitor_icinga` locate in the `Jobs`-directory
 * a _Exclude File_ with name: `monitor_icinga` locate in the `Exclude`-directory if using the Template `sx.do-special-backup`
+
 Example for _Slave Script File_ `sx.do-backup_monitor_icinga`:
 ```
 #!/bin/bash
