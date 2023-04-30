@@ -179,7 +179,7 @@ The _Special Backup_ is nearly the same as the _Remote Backup_ Template, but wit
 ```
 ... will ignore all directories named `modules` and `stylesheets`.
 
-## Directory `Jobs` (Backup Jobs)
+## Directory `Jobs` (Slave Scripts)
 This directory contains all _Backup Jobs_ (Slave Scripts). The name syntax is important for the _Master Script_, to find the Job. It's a construct with 4 sub strings:
 1. _Script Prefix_ defined in `Script_PF` (Default: `sx.do-backup_` configured in `Config/sx.settings`)
 1. _Server Name_
