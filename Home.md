@@ -1,4 +1,4 @@
-# Base Directory (root Directory)
+# Base Directory
 Inside the base directory you can find 3 Bash scripts:
 
 | `sx.do-backup`  | `sx.do-delete`  | `sx.do-shutdown`  |
@@ -35,13 +35,14 @@ and 4 directories:
 
 ### `sx.settings`
 **Domain**:
-> You can download and install the backup scripts an different servers with the same backup destination folder (i. e. by shared NSF mounts). With the <code>Domain</code> directive, you backup jobs will sync into a sub folder named this domain.
+> You can download and install the backup scripts an different servers with the same backup destination folder (i. e. by shared NSF mounts). With the `Domain` directive, you backup jobs will sync into a sub folder named this domain.
 
 **LogServer**:
-> It's recommendet to have a log server, where you can log to. If you don't want log to a remote server, you can edit and change the <code>Netlog</code> directive with a log command for local logging (or redirect the output to <code>/dev/null</code>, but it's not tested).
+> It's recommended to have a log server, where you can log to. If you don't want log to a remote server, you can edit and change the `Netlog` directive with a log command for local logging (or redirect the output to `/dev/null`, or set the `Netlog` directive to ``, Note: it's not tested).
 
 **MonServer**:
-> If you want to check you backup runs, you can write you status to a remote server, where a monitoring instance as access to. On every backup run, the result (<code>OK</code> or <code>FAIL</code>) of each backup job will be written into its status file. Also the full backup run writes his status in its own status file. In case of icinga or nagios, you check command could be: <code>/usr/lib/nagios/plugins/check_files -D /path/to/StatusFiles -F "*" -a 100800,108000 -s 2,2</code> with a warning state with more as 100800 seconds, critical more as 108000 seconds and a allowed size of 2 Bytes (it means <code>OK</code>).
+> If you want to check you backup runs, you can write you status to a remote server, where a monitoring instance has access to. On every backup run, the result (`OK` or `FAIL`) of each backup job will be written into its status file (locate with the `StatusPath_Incr` and `StatusPath_Full` directive). Also the full backup run writes his status in its own status file. In case of icinga or nagios, you check command could be:<br/>
+> `/usr/lib/nagios/plugins/check_files -D /path/to/StatusFiles -F "*" -a 100800,108000 -s 2,2` with a warning state with more as 100800 seconds, critical more as 108000 seconds and a allowed size of 2 Bytes (it means `OK`).
 
 **BUser**:
 > This is the _Backup User_ for all remote (Rsync) _Backup Jobs_, where using the SSH key. If you want to use a different user as root, you have to change this directive and install the public key on the remote server into the specified user.
@@ -62,19 +63,36 @@ and 4 directories:
 > The _Full Backup Directory_ tells the `Template` (only `sx.do-full-backup`), where the _Full Backup_ has to take place.
 
 **Netlog**:
-> 
+> The _Logging Command_ sends every step of every _Backup Jobs_ to a _Log Server_, or if need to a local _Logfile_.<br/>
+> Default: `/bin/logger -n $LogServer -P 514 -d --rfc3164`
 
 **SSH_Key_Name**:
+> First step before execute the _Master Script_, some configurations on the remote server where you want to backup is necessary. Make a _SSH Key Pair_ without passwort (`ssh-keygen`) and install (copy) the public key (ends with .pub) into the `authorized_keys` file locate in `~/.ssh` on the remote server. Keep care about the private key file (same name, but without the `.pub` extension). It is extremely important and should not be placed anywhere else (except perhaps in Password Manager Tools). For those who are a bit inexperienced with SSH keys: The private key file is like a password. If you have this file, you can log in to the corresponding server without a password. Store it on the backup server, so the _Master Script_ (and you as user root) have access to the file.<br/>
 > Default: `rsa_key`
 
 **SSH_Key_Path**:
+> The path to the private key file.<br/>
 > Default: `/root/.ssh`
 
 **SSH_Key**:
+> The fully file name of the private key file.<br/>
 > Default: `$SSH_Key_Path/$SSH_Key_Name`
 
 **SSH_CMD**:
+> The SSH command to login with the private key file.<br/>
 > Default: `/bin/ssh -i $SSH_Key`
+
+**StatusPath_Incr**:
+> With the _Monitoring Status Path_ of every corresponding _Incremental Backup Job_, a monitoring server (i. e. nagios, icinga, etc.) can check the files. Every file should have the content `OK` and not more be older as the timespan between the Cronjob runs.<br/>
+> Default: `/path/to/job/status`
+
+**StatusPath_Full**:
+> Same as above see the `StatusPath_Incr` directive, but the timespan between the _Full Backup Job_ runs it's a different value. He runs every week on Monday, so the monitoring check command is not the same as the other Backup Jobs.<br/>
+> Default: `/path/to/fullbackup/status`
+
+**CMD_Stat**:
+> That's the command to write the status value `OK` or `FAIL` into the corresponding status file.<br/>
+> Default: `$SSH_CMD -l $BUser $MonServer"`
 
 
 ## Directory `Exclude` (Exeptions)
