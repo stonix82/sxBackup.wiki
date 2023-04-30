@@ -1,4 +1,4 @@
-> Standard Variables, Directories and Commands
+> Standard variables, directories and commands
 
 # `sx.settings` (Dynamic Directives)
 The _Dynamic Directives_ are parts of the `sx.settings`, which you can and maybe should change/adapt on your own requirement.
