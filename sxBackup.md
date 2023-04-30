@@ -14,7 +14,7 @@ and 4 directories:
 ## sx.do-backup
 * This is what have to execute (i. e. by Cronjob)
 * Starts the _Slave Scripts_ located in the `Jobs`-Directory
-* Writes `OK` or `FAIL` into the corresponded _Status Files_ located in `/backup/status/` (configured by variable `DIR_Stat` in `sx.settings`)
+* Writes `OK` or `FAIL` into the corresponded _Status Files_.
 * Reports (logging) to a _Log Server_
 
 ## sx.do-delete
