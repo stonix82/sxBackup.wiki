@@ -111,7 +111,7 @@ The _Static Directives_ are parts of the `sx.settings`, which you can but not sh
 > Template for _Special Backups_. Nearly the same as _Remote Backups_, but it's using the `Exclude` directory.<br/>
 > Default: `$DIR_Temp/sx.do-special-backup`
 
-*## `CMD_F`
+## `CMD_F`
 > Template for _Full Backup.<br/>
 > Default: `$DIR_Temp/sx.do-full-backup`
 
