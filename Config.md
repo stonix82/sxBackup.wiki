@@ -1,9 +1,9 @@
 > Standard variables, directories and commands
 
-# `sx.settings` (Dynamic Directives)
+# sx.settings (Dynamic Directives)
 The _Dynamic Directives_ are parts of the `sx.settings`, which you can and maybe should change/adapt on your own requirement.
 
-**Domain**
+## `Domain` ##
 > You can download and install the backup scripts an different servers with the same backup destination folder (i. e. by shared NSF mounts). With the `Domain` directive, you backup jobs will sync into a sub folder named this domain.
 
 **LogServer**
