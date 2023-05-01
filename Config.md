@@ -35,6 +35,14 @@ The _Dynamic Directives_ are parts of the `sx.settings`, which you can and maybe
 > The _Logging Command_ sends every step of every _Backup Jobs_ to a _Log Server_, or if need to a local _Logfile_.<br/>
 > Default: `/bin/logger -n $LogServer -P 514 -d --rfc3164`
 
+**NL_TXT_***
+> `_OK`: Logtext output prefix, if a job completed successfully. Default: `- [ OK ] Backup:'`
+> `_INIT`: Logtext output prefix, if a job starts. Default: `- [INIT] Backup:`
+> `_FAIL`: Logtext output prefix, if a job finished uncompleted . Default: `- [FAIL] Backup:`
+> `_NOGO`: Logtext output prefix, if the destination doesn't have enough free space. Default: `- [NOGO] Full-Backup:`
+> `_CRIT`: Logtext output prefix, if the delete process counts breaks the maximum. Default: `- [CRIT] Full-Backup:`
+> `_DONE`: Logtext output prefix, if the delete job completed successfully with reaching enough free space. Default: `- [DONE] Full-Backup:`
+
 **SSH_Key_Name**
 > First step before execute the _Master Script_, some configurations on the remote server where you want to backup is necessary. Make a _SSH Key Pair_ without passwort (with `ssh-keygen`) and install (copy) the public key (ends with .pub) into the `authorized_keys` file locate in `~/.ssh` on the remote server. Keep care about the private key file (same name, but without the `.pub` extension). It is extremely important and should not be placed anywhere else (except perhaps in Password Manager Tools). For those who are a bit inexperienced with SSH keys: THIS private key file is like a password. If you have this file, you can log in to the corresponding server without a password. Store it on the backup server, so the _Master Script_ (and you as user root) have access to the file.<br/>
 > Default: `id_rsa`
