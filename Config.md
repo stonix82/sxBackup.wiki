@@ -36,11 +36,11 @@ The _Dynamic Directives_ are parts of the `sx.settings`, which you can and maybe
 > Default: `/bin/logger -n $LogServer -P 514 -d --rfc3164`
 
 ## `NL_TXT_*`
-> `_OK`: Logtext output prefix, if a job completed successfully. Default: `- [ OK ] Backup:'`
-> `_INIT`: Logtext output prefix, if a job starts. Default: `- [INIT] Backup:`
-> `_FAIL`: Logtext output prefix, if a job finished uncompleted . Default: `- [FAIL] Backup:`
-> `_NOGO`: Logtext output prefix, if the destination doesn't have enough free space. Default: `- [NOGO] Full-Backup:`
-> `_CRIT`: Logtext output prefix, if the delete process counts breaks the maximum. Default: `- [CRIT] Full-Backup:`
+> `_OK`: Logtext output prefix, if a job completed successfully. Default: `- [ OK ] Backup:'`<br/>
+> `_INIT`: Logtext output prefix, if a job starts. Default: `- [INIT] Backup:`<br/>
+> `_FAIL`: Logtext output prefix, if a job finished uncompleted . Default: `- [FAIL] Backup:`<br/>
+> `_NOGO`: Logtext output prefix, if the destination doesn't have enough free space. Default: `- [NOGO] Full-Backup:`<br/>
+> `_CRIT`: Logtext output prefix, if the delete process counts breaks the maximum. Default: `- [CRIT] Full-Backup:`<br/>
 > `_DONE`: Logtext output prefix, if the delete job completed successfully with reaching enough free space. Default: `- [DONE] Full-Backup:`
 
 ## `SSH_Key_Name`
