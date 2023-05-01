@@ -60,13 +60,13 @@ All variables with prefix `NL_TXT_` represents a standardized Netlog Text output
 > The SSH command to login with the private key file.<br/>
 > Default: `/bin/ssh -i $SSH_Key`
 
-## `StatusPath_Incr`
-> With the _Monitoring Status Path_ of every corresponding _Incremental Backup Job_, a monitoring server (i. e. nagios, icinga, etc.) can check the files. Every file should have the content `OK` and not more be older as the timespan between the Cronjob runs.<br/>
-> Default: `/path/to/job/status`
-
-## `StatusPath_Full`
-> Same as above see the `StatusPath_Incr` directive, but the timespan between the _Full Backup Job_ runs it's a different value. He runs every week on Monday, so the monitoring check command is not the same as the other Backup Jobs.<br/>
-> Default: `/path/to/fullbackup/status`
+## `MonitoringPath_*`
+Directory on a remote server, who get files for each single backup job with the status result `OK` or `FAIL`. Default: all status files are in the same directory.
+> Files with `_` as prefix indicates remote, special and local backup jobs.<br/>
+> Files without `_` as prefix starts with `fullbackup_` as prefix and indicates the status file of the full backup job.<br/>
+> Files with `_` and two same names indicates a local baclup run.<br/>
+> However, if you need a separation of the full backups run from the incremental backup jobs, you can implement this using the variables `MonitoringPath_Full` and `MonitoringPath_Incr`.<br/>
+Default: `/var/www/backups`
 
 ## `CMD_Stat`
 > That's the command to write the status value `OK` or `FAIL` into the corresponding status file.<br/>
