@@ -31,11 +31,12 @@ The _Dynamic Directives_ are parts of the `sx.settings`, which you can and maybe
 ## `DIR_Full`
 > The _Full Backup Directory_ tells the `Template` (only `sx.do-full-backup`), where the _Full Backup_ has to take place.
 
-## `Netlog**
+## `Netlog`
 > The _Logging Command_ sends every step of every _Backup Jobs_ to a _Log Server_, or if need to a local _Logfile_.<br/>
 > Default: `/bin/logger -n $LogServer -P 514 -d --rfc3164`
 
 ## `NL_TXT_*`
+All variables with prefix `NL_TXT_` represents a standardized Netlog Text output (output to logfiles):
 > `_OK`: Logtext output prefix, if a job completed successfully. Default: `- [ OK ] Backup:'`<br/>
 > `_INIT`: Logtext output prefix, if a job starts. Default: `- [INIT] Backup:`<br/>
 > `_FAIL`: Logtext output prefix, if a job finished uncompleted . Default: `- [FAIL] Backup:`<br/>
