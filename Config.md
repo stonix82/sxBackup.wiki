@@ -64,7 +64,7 @@ All variables with prefix `NL_TXT_` represents a standardized Netlog Text output
 Directory on a remote server, who get files for each single backup job with the status result `OK` or `FAIL`. Default: all status files are in the same directory.
 > Files with `_` as prefix indicates remote, special and local backup jobs.<br/>
 > Files without `_` as prefix starts with `fullbackup_` and indicates the status file of the full backup job.<br/>
-> Files with `_` and two same names indicates a local baclup run.<br/>
+> Files with `_` and two same names indicates a local backup run.<br/>
 > However, if you need a separation of the full backups run from the incremental backup jobs, you can implement this using the variables `MonitoringPath_Full` and `MonitoringPath_Incr`.<br/>
 Default: `/var/www/backups`
 
