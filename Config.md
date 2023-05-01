@@ -53,7 +53,7 @@ All variables with prefix `NL_TXT_` represents a standardized Netlog Text output
 > Default: `/root/.ssh`
 
 ## `SSH_Key`
-> The fully file name of the private key file.<br/>
+> The full file name of the private key file.<br/>
 > Default: `$SSH_Key_Path/$SSH_Key_Name`
 
 ## `SSH_CMD`
